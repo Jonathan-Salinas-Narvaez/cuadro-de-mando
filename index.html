@@ -127,7 +127,7 @@
                         </span>
                     </div>
                     <p id="file-info-text" class="text-xs text-slate-500 dark:text-slate-400">
-                        Origen: <strong class="font-semibold text-[#0b2545] dark:text-blue-400">Google Sheets</strong> • Hojas: <strong class="font-semibold text-[#0b2545] dark:text-blue-400">CM Zonas, CM Tiendas</strong>
+                        Origen: <strong class="font-semibold text-[#0b2545] dark:text-blue-400">Google Sheets</strong> • Hojas: <strong class="font-semibold text-[#0b2545] dark:text-blue-400">CM Zonas, CM Tiendas, RBM Tiendas, Campañas, CM</strong>
                     </p>
                 </div>
             </div>
@@ -199,14 +199,14 @@
             </div>
 
             <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-emerald-50 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800 mb-3">
-                Google Sheets Live • CM Zonas y CM Tiendas
+                Google Sheets Live • CMI & RBM por Sucursal
             </span>
 
             <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white tracking-tight">
                 Cuadro de Mando Integral
             </h1>
             <p class="text-sm font-semibold text-slate-600 dark:text-slate-400 mt-1">
-                Seguimiento Ejecutivo por Zona, Sucursal y Cluster
+                Seguimiento Ejecutivo por Zona, Sucursal, Cluster y RBM
             </p>
 
             <p id="initial-gs-msg" class="text-sm text-slate-600 dark:text-slate-400 mt-3 max-w-lg mx-auto leading-relaxed">
@@ -238,18 +238,25 @@
     <!-- CONTENIDO PRINCIPAL DEL DASHBOARD -->
     <div id="dashboard-wrapper" class="hidden max-w-[1440px] w-full mx-auto px-4 sm:px-6 pt-4 pb-8 space-y-4">
 
-        <!-- BARRA DE PESTAÑA ÚNICA -->
+        <!-- BARRA DE PESTAÑAS -->
         <nav aria-label="Pestañas del reporte" class="flex flex-wrap items-center gap-2 border-b-2 border-slate-200 dark:border-slate-800 pb-2">
-            <button type="button" id="tab-btn-cmi" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-t-lg text-xs sm:text-sm font-bold bg-[#0b2545] text-white shadow-sm">
+            <button type="button" id="tab-btn-cmi" data-tab="cmi" class="tab-btn inline-flex items-center gap-2 px-4 py-2.5 rounded-t-lg text-xs sm:text-sm font-bold bg-[#0b2545] text-white shadow-sm transition">
                 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 3.055A9.001 9.001 0 1020.945 13H11V3.055z"></path>
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.488 9H15V3.512A9.025 9.025 0 0120.488 9z"></path>
                 </svg>
                 <span>Cuadro de Mando Integral</span>
             </button>
+
+            <button type="button" id="tab-btn-rbm" data-tab="rbm" class="tab-btn inline-flex items-center gap-2 px-4 py-2.5 rounded-t-lg text-xs sm:text-sm font-bold bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
+                </svg>
+                <span>RBM por Sucursal</span>
+            </button>
         </nav>
 
-        <!-- PANEL PRINCIPAL: CUADRO DE MANDO INTEGRAL -->
+        <!-- PANEL 1: CUADRO DE MANDO INTEGRAL -->
         <main id="tab-panel-cmi" class="space-y-4 bg-[#f4f6f9] dark:bg-slate-950">
 
             <!-- ENCABEZADO EJECUTIVO (Afectado por filtro Zona, Sucursal y Clusters) -->
@@ -426,6 +433,214 @@
             </section>
         </main>
 
+        <!-- PANEL 2: RBM POR SUCURSAL -->
+        <main id="tab-panel-rbm" class="hidden space-y-4 bg-[#f4f6f9] dark:bg-slate-950">
+
+            <!-- 1. ENCABEZADO EJECUTIVO RBM (Afectado por filtro Zona) -->
+            <section class="rounded-xl bg-[#0b2545] text-white p-5 sm:p-6 shadow-md border border-[#133863]">
+                <div class="flex flex-col gap-5">
+                    <div class="flex flex-col md:flex-row md:items-start md:justify-between gap-3">
+                        <div class="space-y-1 min-w-0">
+                            <p class="text-[11px] font-bold uppercase tracking-widest text-blue-200/90">
+                                BANCO RIPLEY • RBM TIENDAS & CAMPAÑAS
+                            </p>
+                            <h2 class="text-xl sm:text-2xl lg:text-3xl font-extrabold tracking-tight text-white leading-tight">
+                                RBM por Sucursal
+                            </h2>
+                            <p id="rbm-header-filter-info" class="text-xs sm:text-sm text-blue-100/85 font-medium">
+                                Zona: TODAS • Tipo Suc: TODOS • Hojas: RBM Tiendas y Campañas
+                            </p>
+                        </div>
+
+                        <div class="flex items-center gap-2 flex-wrap md:justify-end">
+                            <span id="rbm-campaigns-badge" class="inline-flex items-center px-2.5 py-1 rounded bg-white/10 border border-white/20 text-[11px] font-semibold text-blue-100">
+                                Campañas: 0 registros
+                            </span>
+                            <button id="btn-export-rbm-png" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-emerald-600 hover:bg-emerald-700 text-white transition">
+                                <span>PNG RBM</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- TARJETAS DEL MEJOR EN RBM -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
+                        <div class="bg-[#163661] border border-white/15 rounded-lg p-3 text-center flex flex-col justify-between min-w-0">
+                            <span class="text-[11px] font-bold uppercase tracking-wider text-blue-200">Mejor Total</span>
+                            <span id="rbm-best-total-name" class="text-xs sm:text-sm font-bold text-white mt-1.5 leading-snug break-words">-</span>
+                            <span id="rbm-best-total-val" class="text-lg sm:text-xl font-extrabold text-emerald-300 mt-1 tabular-nums">0,00%</span>
+                        </div>
+
+                        <div class="bg-[#163661] border border-white/15 rounded-lg p-3 text-center flex flex-col justify-between min-w-0">
+                            <span class="text-[11px] font-bold uppercase tracking-wider text-blue-200">Mejor Uso%</span>
+                            <span id="rbm-best-uso-name" class="text-xs sm:text-sm font-bold text-white mt-1.5 leading-snug break-words">-</span>
+                            <span id="rbm-best-uso-val" class="text-lg sm:text-xl font-extrabold text-sky-300 mt-1 tabular-nums">0,00%</span>
+                        </div>
+
+                        <div class="bg-[#163661] border border-white/15 rounded-lg p-3 text-center flex flex-col justify-between min-w-0">
+                            <span class="text-[11px] font-bold uppercase tracking-wider text-blue-200">Mejor Adquisición</span>
+                            <span id="rbm-best-adq-name" class="text-xs sm:text-sm font-bold text-white mt-1.5 leading-snug break-words">-</span>
+                            <span id="rbm-best-adq-val" class="text-lg sm:text-xl font-extrabold text-amber-300 mt-1 tabular-nums">0,00%</span>
+                        </div>
+
+                        <div class="bg-[#163661] border border-white/15 rounded-lg p-3 text-center flex flex-col justify-between min-w-0">
+                            <span class="text-[11px] font-bold uppercase tracking-wider text-blue-200">Mejor Colocaciones</span>
+                            <span id="rbm-best-col-name" class="text-xs sm:text-sm font-bold text-white mt-1.5 leading-snug break-words">-</span>
+                            <span id="rbm-best-col-val" class="text-lg sm:text-xl font-extrabold text-purple-300 mt-1 tabular-nums">0,00%</span>
+                        </div>
+
+                        <div class="bg-[#1d457a] border border-emerald-400/40 rounded-lg p-3 text-center flex flex-col justify-between min-w-0 shadow-sm">
+                            <span class="text-[11px] font-bold uppercase tracking-wider text-emerald-200">Mejor Cobranza</span>
+                            <span id="rbm-best-cob-name" class="text-xs sm:text-sm font-bold text-white mt-1.5 leading-snug break-words">-</span>
+                            <span id="rbm-best-cob-val" class="text-lg sm:text-xl font-extrabold text-emerald-300 mt-1 tabular-nums">0,00%</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- FILTRO POR ZONA + TIPO SUC + SUCURSAL (Lectura Ejecutiva) + META LECTURA EJECUTIVA -->
+            <section class="bg-white dark:bg-slate-900 rounded-lg p-3.5 sm:p-4 border border-slate-200 dark:border-slate-800 shadow-sm">
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-3 items-end">
+                    <div>
+                        <label for="rbm-filter-zona" class="block text-[11px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-1">ZONA</label>
+                        <select id="rbm-filter-zona" class="w-full min-h-[40px] rounded-md border-2 border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-slate-100 font-medium text-xs sm:text-sm px-3 py-1.5 focus:outline-none focus:ring-2 focus:ring-[#0b2545]">
+                            <option value="ALL">Todas las Zonas</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label for="rbm-filter-tipo" class="block text-[11px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-1">TIPO SUC</label>
+                        <select id="rbm-filter-tipo" class="w-full min-h-[40px] rounded-md border-2 border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-slate-100 font-medium text-xs sm:text-sm px-3 py-1.5 focus:outline-none focus:ring-2 focus:ring-[#0b2545]">
+                            <option value="ALL">Todos</option>
+                            <option value="INTEGRADA">Integrada</option>
+                            <option value="NORMAL">Normal</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label for="rbm-filter-sucursal" class="block text-[11px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-1">SUCURSAL (LECTURA)</label>
+                        <select id="rbm-filter-sucursal" class="w-full min-h-[40px] rounded-md border-2 border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-slate-100 font-medium text-xs sm:text-sm px-3 py-1.5 focus:outline-none focus:ring-2 focus:ring-[#0b2545]">
+                            <option value="ALL">Todas las Sucursales</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label for="rbm-search-input" class="block text-[11px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-1">BUSCAR SUCURSAL</label>
+                        <input type="text" id="rbm-search-input" placeholder="Ej. La Serena..." class="w-full min-h-[40px] rounded-md border-2 border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-slate-100 text-xs sm:text-sm px-3 py-1.5 focus:outline-none focus:ring-2 focus:ring-[#0b2545]">
+                    </div>
+
+                    <div>
+                        <label for="rbm-target-select" class="block text-[11px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-1">META LECTURA EJECUTIVA</label>
+                        <select id="rbm-target-select" class="w-full min-h-[40px] rounded-md border-2 border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-slate-100 font-medium text-xs sm:text-sm px-3 py-1.5 focus:outline-none focus:ring-2 focus:ring-[#0b2545]">
+                            <option value="95">95,00%</option>
+                            <option value="100" selected>100,00%</option>
+                            <option value="105">105,00%</option>
+                            <option value="110">110,00%</option>
+                            <option value="115">115,00%</option>
+                            <option value="120">120,00%</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <button id="btn-rbm-reset" type="button" class="w-full min-h-[40px] inline-flex items-center justify-center gap-1.5 rounded-md bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 font-semibold text-xs sm:text-sm px-3 py-1.5 border border-slate-300 dark:border-slate-700 transition">
+                            <span>Limpiar Filtro RBM</span>
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- #2. TABLA POR SUCURSAL: RBM Sucursales -->
+            <section id="section-rbm-sucursales" class="space-y-2">
+                <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+                    <div class="flex items-center gap-2 flex-wrap">
+                        <h3 class="text-sm sm:text-base font-bold text-[#0b2545] dark:text-white">
+                            RBM Sucursales
+                        </h3>
+                        <span class="inline-flex items-center px-2 py-0.5 rounded text-[11px] font-semibold bg-emerald-50 text-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800">
+                            Hoja: RBM Tiendas • Columna: Tipo Suc
+                        </span>
+                    </div>
+                    <span id="rbm-rows-count" class="text-xs font-semibold text-slate-500 dark:text-slate-400">0 sucursales</span>
+                </div>
+
+                <div class="bg-white dark:bg-slate-900 rounded-lg border-2 border-slate-300 dark:border-slate-700 shadow-sm overflow-hidden">
+                    <div class="overflow-x-auto">
+                        <table class="dash-table compact-table w-full border-collapse">
+                            <thead>
+                                <tr id="rbm-thead-row" class="bg-[#0b2545] text-white font-semibold select-none"></tr>
+                            </thead>
+                            <tbody id="rbm-tbody"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- #9. LECTURA EJECUTIVA AUTOMÁTICA -->
+            <section id="section-lectura-ejecutiva" class="bg-white dark:bg-slate-900 rounded-xl border-2 border-slate-300 dark:border-slate-700 shadow-sm p-4 sm:p-5 space-y-3">
+                <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 border-b border-slate-200 dark:border-slate-800 pb-3">
+                    <div>
+                        <h3 class="text-sm sm:text-base font-extrabold text-[#0b2545] dark:text-white">
+                            Lectura Ejecutiva
+                        </h3>
+                        <p class="text-xs text-slate-500 dark:text-slate-400">
+                            Construida dinámicamente desde <strong>Cuadro de Mando Integral</strong>, <strong>Tipo Suc</strong> (<em>RBM Tiendas</em>) y <em>Efect de Pago</em> (<em>CM</em>).
+                        </p>
+                    </div>
+                    <span id="lectura-meta-badge" class="inline-flex items-center px-3 py-1 rounded-full text-xs font-bold bg-blue-50 text-[#0b2545] dark:bg-blue-950 dark:text-blue-300 border border-blue-200 dark:border-blue-800 self-start sm:self-auto">
+                        Meta: 100,00%
+                    </span>
+                </div>
+
+                <div id="lectura-ejecutiva-content" class="grid grid-cols-1 gap-3 text-xs sm:text-sm"></div>
+            </section>
+
+            <!-- TABLAS DE REFERENCIA RBM (INTEGRADA / NORMAL Y REGLAS) -->
+            <section class="bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm p-4 sm:p-5 space-y-4">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                    <h3 class="text-sm font-bold text-[#0b2545] dark:text-white">
+                        Tramos y Reglas de Premio RBM (Integrada / Normal)
+                    </h3>
+                    <div class="flex flex-wrap gap-1.5 text-[11px] font-semibold">
+                        <span class="px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">Mín: 50%</span>
+                        <span class="px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">Máx: 130%</span>
+                        <span class="px-2 py-0.5 rounded bg-amber-50 dark:bg-amber-950/60 text-amber-800 dark:text-amber-300">Colocaciones ≥ 80%</span>
+                        <span class="px-2 py-0.5 rounded bg-blue-50 dark:bg-blue-950/60 text-blue-800 dark:text-blue-300">Vinculación ≥ 90%</span>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+                    <!-- Integrada -->
+                    <div class="border border-slate-200 dark:border-slate-700 rounded-lg overflow-hidden">
+                        <div class="bg-[#0b2545] text-white px-3 py-2 text-xs font-bold">
+                            Integrada (10% USO TR • 30% Adq • 40% Col • 20% Cob)
+                        </div>
+                        <div class="overflow-x-auto">
+                            <table class="dash-table compact-table w-full text-center">
+                                <thead class="bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 font-bold">
+                                    <tr><th>Tramo RBM</th><th>USO TR</th><th>Adquisición</th><th>Colocaciones</th><th>G. Cobranza</th><th>Tramo</th></tr>
+                                </thead>
+                                <tbody id="tramos-integrada-tbody" class="tabular-nums"></tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- Normal -->
+                    <div class="border border-slate-200 dark:border-slate-700 rounded-lg overflow-hidden">
+                        <div class="bg-[#163661] text-white px-3 py-2 text-xs font-bold">
+                            Normal (10% USO TR • 30% Adq • 40% Col • 20% Cob)
+                        </div>
+                        <div class="overflow-x-auto">
+                            <table class="dash-table compact-table w-full text-center">
+                                <thead class="bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 font-bold">
+                                    <tr><th>Tramo RBM</th><th>USO TR</th><th>Adquisición</th><th>Colocaciones</th><th>G. Cobranza</th><th>Tramo</th></tr>
+                                </thead>
+                                <tbody id="tramos-normal-tbody" class="tabular-nums"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
         <footer class="text-center text-xs text-slate-400 dark:text-slate-500 pt-1 pb-2">
             Cuadro de Mando Integral • Banco Ripley • Fuente: <span id="footer-file-name">-</span>
         </footer>
@@ -439,7 +654,10 @@
             spreadsheetId: '1po8SasoSFXVOJ6VdX2KI75sSka7Xjs5kh5Duen6cy7Q',
             sheetNames: {
                 zonas: 'CM Zonas',
-                tiendas: 'CM Tiendas'
+                tiendas: 'CM Tiendas',
+                rbmTiendas: 'RBM Tiendas',
+                campanas: 'Campañas',
+                cm: 'CM'
             },
             autoRefreshMinutes: 5,
             timerId: null,
@@ -448,7 +666,7 @@
         };
 
         /* =========================================================================
-           DEFINICIÓN DE COLUMNAS DE MÉTRICAS (ORDEN EXACTO SOLICITADO)
+           DEFINICIÓN DE COLUMNAS DE MÉTRICAS (CMI & RBM)
            ========================================================================= */
         const HIGHLIGHT_KEYS = new Set(['totalCump', 'uso', 'adquisicion', 'colocaciones', 'cobranza']);
 
@@ -467,10 +685,63 @@
             { key: 'cobranza',     label: '% Cobranza',     aliases: ['% cobranza', 'cobranza'] }
         ];
 
+        const RBM_COLUMNS = [
+            { key: 'tipoSuc',      label: 'Tipo Suc',     isText: true },
+            { key: 'uso',          label: 'Uso%',         aliases: ['uso%', '% uso', 'uso', 'uso tr'] },
+            { key: 'adquisicion',  label: 'Adquisición',  aliases: ['adquisicion', '% adquisicion', 'adquisición'] },
+            { key: 'colocaciones', label: 'Colocaciones', aliases: ['colocaciones', '% colocaciones'] },
+            { key: 'cobranza',     label: 'Cobranza',     aliases: ['cobranza', '% cobranza', 'g. cobranza'] },
+            { key: 'total',        label: 'Total',        aliases: ['total', '% total', 'total cump', '% total cump', 'rbm'] }
+        ];
+
+        const NORMAL_BRANCH_NAMES = new Set([
+            'costanera center',
+            'plaza vespucio',
+            'marina arauco',
+            'talca',
+            'puente',
+            'plaza oeste',
+            'plaza tobalaba',
+            'arauco maipu',
+            'san fernando',
+            'portal temuco',
+            'huechuraba',
+            'san bernardo',
+            'concepcion 2',
+            'crillon',
+            'florida center',
+            'plaza egana',
+            'mall alameda',
+            'copiapo',
+            'puerto montt',
+            'parque arauco'
+        ]);
+
+        const TRAMOS_INTEGRADA = [
+            { min: 0,   max: 94.99, label: '0,00% - 94,90%', vals: ['0,000', '0,000', '0,000', '0,000', '0,000'] },
+            { min: 95,  max: 99.99, label: '95,00% - 99,90%', vals: ['0,130', '0,013', '0,039', '0,052', '0,026'] },
+            { min: 100, max: 104.99, label: '100,00% - 104,90%', vals: ['0,400', '0,040', '0,120', '0,160', '0,080'] },
+            { min: 105, max: 109.99, label: '105,00% - 109,90%', vals: ['0,420', '0,042', '0,126', '0,168', '0,084'] },
+            { min: 110, max: 114.99, label: '110,00% - 114,90%', vals: ['0,440', '0,040', '0,132', '0,176', '0,088'] },
+            { min: 115, max: 119.99, label: '115,00% - 119,90%', vals: ['0,470', '0,047', '0,141', '0,188', '0,094'] },
+            { min: 120, max: 9999,   label: '120,00% o más',   vals: ['0,490', '0,049', '0,147', '0,196', '0,098'] }
+        ];
+
+        const TRAMOS_NORMAL = [
+            { min: 0,   max: 94.99, label: '0,00% - 94,90%', vals: ['0,000', '0,000', '0,000', '0,000', '0,000'] },
+            { min: 95,  max: 99.99, label: '95,00% - 99,90%', vals: ['0,110', '0,011', '0,033', '0,044', '0,022'] },
+            { min: 100, max: 104.99, label: '100,00% - 104,90%', vals: ['0,330', '0,033', '0,099', '0,132', '0,066'] },
+            { min: 105, max: 109.99, label: '105,00% - 109,90%', vals: ['0,350', '0,035', '0,105', '0,140', '0,070'] },
+            { min: 110, max: 114.99, label: '110,00% - 114,90%', vals: ['0,370', '0,037', '0,111', '0,148', '0,074'] },
+            { min: 115, max: 119.99, label: '115,00% - 119,90%', vals: ['0,390', '0,039', '0,117', '0,156', '0,078'] },
+            { min: 120, max: 9999,   label: '120,00% o más',   vals: ['0,410', '0,041', '0,123', '0,164', '0,082'] }
+        ];
+
         /* =========================================================================
            ESTADO GLOBAL
            ========================================================================= */
         const AppState = {
+            activeTab: 'cmi',
             hasAnyData: false,
             fileName: '',
             lastLocalBuffer: null,
@@ -479,9 +750,14 @@
             zonasRows: [],
             zonasTotalRow: null,
             tiendasRows: [],
+            rbmRows: [],
+            campanasRows: [],
+            efectPagoBySucursal: {},
+            captacionBySucursal: {},
 
             selectedZonaRow: null,
             selectedSucRow: null,
+            selectedRbmRow: null,
 
             filters: {
                 zona: 'ALL',
@@ -490,12 +766,21 @@
                 sucSearch: ''
             },
 
+            rbmFilters: {
+                zona: 'ALL',
+                tipoSuc: 'ALL',
+                sucursal: 'ALL',
+                search: '',
+                targetPct: 100
+            },
+
             zonasSort: { key: 'nombre', dir: 'asc' },
-            sucSort: { key: 'nombre', dir: 'asc' }
+            sucSort: { key: 'nombre', dir: 'asc' },
+            rbmSort: { key: 'nombre', dir: 'asc' }
         };
 
         /* =========================================================================
-           UTILIDADES DE FORMATO Y PARSEO
+           UTILIDADES DE FORMATO, PARSEO Y REGLAS RBM
            ========================================================================= */
         function normalizeText(str) {
             return String(str || '')
@@ -504,6 +789,38 @@
                 .normalize('NFD')
                 .replace(/[\u0300-\u036f]/g, '')
                 .replace(/\s+/g, ' ');
+        }
+
+        function normalizeTipoSuc(val, branchName = '') {
+            if (NORMAL_BRANCH_NAMES.has(normalizeText(branchName))) {
+                return 'NORMAL';
+            }
+            const norm = normalizeText(val);
+            if (norm.includes('integr')) return 'INTEGRADA';
+            if (norm.includes('norm')) return 'NORMAL';
+            return norm ? norm.toUpperCase() : 'NORMAL';
+        }
+
+        function isNormalBranch(tipoSuc, branchName = '') {
+            return normalizeTipoSuc(tipoSuc, branchName) === 'NORMAL';
+        }
+
+        function clampRBMVar(val) {
+            const n = Number(val);
+            if (!Number.isFinite(n)) return 50;
+            return Math.min(130, Math.max(50, n));
+        }
+
+        function resolveTramoRBM(totalPct, tipoSuc, colocacionesPct, captacionPct = null) {
+            const table = normalizeTipoSuc(tipoSuc) === 'INTEGRADA' ? TRAMOS_INTEGRADA : TRAMOS_NORMAL;
+            const colocOk = Number(colocacionesPct || 0) >= 80;
+            const vincOk = captacionPct === null ? null : Number(captacionPct) >= 90;
+
+            if (!colocOk) {
+                return { label: 'Sin tramo (<80% Col)', colocOk: false, vincOk };
+            }
+            const t = table.find(row => totalPct >= row.min && totalPct <= row.max) || table[0];
+            return { label: t.label, colocOk: true, vincOk };
         }
 
         function formatPct2(value) {
@@ -678,7 +995,13 @@
             } catch (_) {}
 
             const wb = XLSX.utils.book_new();
-            const sheetNamesList = [GoogleSheetConfig.sheetNames.zonas, GoogleSheetConfig.sheetNames.tiendas];
+            const sheetNamesList = [
+                GoogleSheetConfig.sheetNames.zonas,
+                GoogleSheetConfig.sheetNames.tiendas,
+                GoogleSheetConfig.sheetNames.rbmTiendas,
+                GoogleSheetConfig.sheetNames.campanas,
+                GoogleSheetConfig.sheetNames.cm
+            ];
             let loadedAny = false;
             for (const name of sheetNamesList) {
                 try {
@@ -698,20 +1021,22 @@
         }
 
         /* =========================================================================
-           PARSERS DE "CM Zonas" Y "CM Tiendas"
+           PARSERS DE HOJAS
            ========================================================================= */
-        function findHeaderRowIndex(matrix) {
+        function findHeaderRowIndex(matrix, extraAliases = []) {
             let bestIdx = 0;
             let bestScore = -1;
             const checkRows = Math.min(matrix.length, 25);
+            const allAliases = [...METRIC_COLUMNS.flatMap(c => c.aliases), ...extraAliases];
+
             for (let r = 0; r < checkRows; r++) {
                 const rowNorm = (matrix[r] || []).map(c => normalizeText(c));
                 let score = 0;
-                if (rowNorm.some(c => c === 'zona' || c === 'zonas' || c === 'sucursal' || c === 'tienda' || c === 'local')) score += 2;
-                for (const col of METRIC_COLUMNS) {
-                    if (rowNorm.some(h => col.aliases.some(a => h === a || h.includes(a)))) score += 1;
+                if (rowNorm.some(c => ['zona', 'zonas', 'sucursal', 'tienda', 'local'].includes(c))) score += 2;
+                for (const a of allAliases) {
+                    if (rowNorm.some(h => h === a || h.includes(a))) score += 1;
                 }
-                if (score > bestScore && score >= 3) {
+                if (score > bestScore && score >= 2) {
                     bestScore = score;
                     bestIdx = r;
                 }
@@ -790,6 +1115,108 @@
             return { rows: items, totalRow };
         }
 
+        function parseRBMTiendasSheet(worksheet, fallbackTiendasRows = []) {
+            if (!worksheet) return [];
+            const matrix = XLSX.utils.sheet_to_json(worksheet, { header: 1, raw: true, defval: '', blankrows: false });
+            if (!matrix || matrix.length < 2) return [];
+
+            const headerIdx = findHeaderRowIndex(matrix, ['tipo suc', 'uso%', 'adquisicion', 'colocaciones', 'cobranza', 'total']);
+            const headerRow = (matrix[headerIdx] || []).map(c => normalizeText(c));
+
+            const idxZona = findColIdx(headerRow, ['zona', 'zonas', 'region'], -1);
+            const idxSuc = findColIdx(headerRow, ['sucursal', 'sucursales', 'tienda', 'tiendas', 'local', 'nombre'], -1);
+            const idxTipoSuc = findColIdx(headerRow, ['tipo suc', 'tipo sucursal', 'tipo_suc', 'modelo'], -1);
+            const idxCaptacion = findColIdx(headerRow, ['captacion', 'captación', 'vinculacion', 'vinculación'], -1);
+
+            const colIdxs = {};
+            for (const col of RBM_COLUMNS) {
+                if (col.aliases) colIdxs[col.key] = findColIdx(headerRow, col.aliases, -1);
+            }
+
+            const zonaBySuc = {};
+            for (const t of fallbackTiendasRows) {
+                zonaBySuc[normalizeText(t.nombre)] = t.zona;
+            }
+
+            const rows = [];
+            for (let r = headerIdx + 1; r < matrix.length; r++) {
+                const row = matrix[r];
+                if (!Array.isArray(row) || row.every(c => String(c ?? '').trim() === '')) continue;
+
+                const rawSuc = idxSuc !== -1 ? String(row[idxSuc] ?? '').trim() : String(row[0] ?? '').trim();
+                if (!rawSuc) continue;
+
+                const normSuc = normalizeText(rawSuc);
+                if (['sucursal', 'tienda', 'total', 'total general'].includes(normSuc)) continue;
+
+                const rawZona = idxZona !== -1 ? String(row[idxZona] ?? '').trim() : '';
+                const zona = (rawZona || zonaBySuc[normSuc] || 'SIN ZONA').toUpperCase();
+                const tipoSuc = normalizeTipoSuc(idxTipoSuc !== -1 ? row[idxTipoSuc] : 'NORMAL', rawSuc);
+                const captacion = idxCaptacion !== -1 ? parsePctCell(row[idxCaptacion]) : null;
+
+                const uso = colIdxs.uso !== -1 ? parsePctCell(row[colIdxs.uso]) : 0;
+                const adquisicion = colIdxs.adquisicion !== -1 ? parsePctCell(row[colIdxs.adquisicion]) : 0;
+                const colocaciones = colIdxs.colocaciones !== -1 ? parsePctCell(row[colIdxs.colocaciones]) : 0;
+                const cobranza = colIdxs.cobranza !== -1 ? parsePctCell(row[colIdxs.cobranza]) : 0;
+                let total = colIdxs.total !== -1 ? parsePctCell(row[colIdxs.total]) : 0;
+
+                if (colIdxs.total === -1) {
+                    const cUso = clampRBMVar(uso);
+                    const cAdq = clampRBMVar(adquisicion);
+                    const cCol = clampRBMVar(colocaciones);
+                    const cCob = clampRBMVar(cobranza);
+                    total = cUso * 0.10 + cAdq * 0.30 + cCol * 0.40 + cCob * 0.20;
+                }
+
+                const tramoInfo = resolveTramoRBM(total, tipoSuc, colocaciones, captacion);
+
+                rows.push({
+                    nombre: rawSuc.toUpperCase(),
+                    zona,
+                    tipoSuc,
+                    uso,
+                    adquisicion,
+                    colocaciones,
+                    cobranza,
+                    total,
+                    captacion,
+                    tramoLabel: tramoInfo.label,
+                    colocOk: tramoInfo.colocOk,
+                    vincOk: tramoInfo.vincOk
+                });
+            }
+
+            return rows;
+        }
+
+        function parseCampanasSheet(worksheet) {
+            if (!worksheet) return [];
+            const matrix = XLSX.utils.sheet_to_json(worksheet, { header: 1, raw: true, defval: '', blankrows: false });
+            if (!matrix || matrix.length < 2) return [];
+            return matrix.slice(1).filter(r => Array.isArray(r) && r.some(c => String(c ?? '').trim() !== ''));
+        }
+
+        function parseEfectPagoFromCM(worksheet) {
+            const map = {};
+            if (!worksheet) return map;
+            const matrix = XLSX.utils.sheet_to_json(worksheet, { header: 1, raw: true, defval: '', blankrows: false });
+            if (!matrix || matrix.length < 2) return map;
+
+            const headerIdx = findHeaderRowIndex(matrix, ['efect de pago', 'efectividad de pago', 'efect pago']);
+            const headerRow = (matrix[headerIdx] || []).map(c => normalizeText(c));
+            const idxSuc = findColIdx(headerRow, ['sucursal', 'tienda', 'local', 'nombre'], 0);
+            const idxEfect = findColIdx(headerRow, ['efect de pago', 'efectividad de pago', 'efect pago', 'efectividad'], -1);
+            if (idxEfect === -1) return map;
+
+            for (let r = headerIdx + 1; r < matrix.length; r++) {
+                const row = matrix[r];
+                const suc = String(row[idxSuc] ?? '').trim();
+                if (!suc) continue;
+                map[normalizeText(suc)] = parsePctCell(row[idxEfect]);
+            }
+            return map;
+        }
+
         function processWorkbook(workbook, sourceLabel, isFromGoogleSheet = false) {
             const errorBox = document.getElementById('upload-error-box');
             const errorText = document.getElementById('upload-error-text');
@@ -797,15 +1224,41 @@
 
             const zonasSheetKey = findSheetByCandidates(workbook, [GoogleSheetConfig.sheetNames.zonas, 'cm zonas', 'cm_zonas', 'zonas']);
             const tiendasSheetKey = findSheetByCandidates(workbook, [GoogleSheetConfig.sheetNames.tiendas, 'cm tiendas', 'cm_tiendas', 'tiendas', 'sucursales']);
+            const rbmSheetKey = findSheetByCandidates(workbook, [GoogleSheetConfig.sheetNames.rbmTiendas, 'rbm tiendas', 'rbm_tiendas', 'rbm']);
+            const campanasSheetKey = findSheetByCandidates(workbook, [GoogleSheetConfig.sheetNames.campanas, 'campanas', 'campañas']);
+            const cmSheetKey = findSheetByCandidates(workbook, [GoogleSheetConfig.sheetNames.cm, 'cm']);
 
             const zonasParsed = zonasSheetKey ? parseGenericCMSheet(workbook.Sheets[zonasSheetKey], 'zona') : { rows: [], totalRow: null };
             const tiendasParsed = tiendasSheetKey ? parseGenericCMSheet(workbook.Sheets[tiendasSheetKey], 'tienda') : { rows: [], totalRow: null };
 
             const zonasRows = zonasParsed.rows;
             const tiendasRows = tiendasParsed.rows;
+            const rbmRows = rbmSheetKey
+                ? parseRBMTiendasSheet(workbook.Sheets[rbmSheetKey], tiendasRows)
+                : tiendasRows.map(t => {
+                    const tipoSuc = normalizeTipoSuc('NORMAL', t.nombre);
+                    const tramoInfo = resolveTramoRBM(t.totalCump, tipoSuc, t.colocaciones, null);
+                    return {
+                        nombre: t.nombre,
+                        zona: t.zona,
+                        tipoSuc,
+                        uso: t.uso,
+                        adquisicion: t.adquisicion,
+                        colocaciones: t.colocaciones,
+                        cobranza: t.cobranza,
+                        total: t.totalCump,
+                        captacion: null,
+                        tramoLabel: tramoInfo.label,
+                        colocOk: tramoInfo.colocOk,
+                        vincOk: tramoInfo.vincOk
+                    };
+                });
 
-            if (zonasRows.length === 0 && tiendasRows.length === 0) {
-                const msg = `No se encontraron datos válidos en las hojas "CM Zonas" y "CM Tiendas". Hojas disponibles: [${workbook.SheetNames.join(', ')}]`;
+            const campanasRows = campanasSheetKey ? parseCampanasSheet(workbook.Sheets[campanasSheetKey]) : [];
+            const efectPagoMap = cmSheetKey ? parseEfectPagoFromCM(workbook.Sheets[cmSheetKey]) : {};
+
+            if (zonasRows.length === 0 && tiendasRows.length === 0 && rbmRows.length === 0) {
+                const msg = `No se encontraron datos válidos. Hojas disponibles: [${workbook.SheetNames.join(', ')}]`;
                 if (errorText && errorBox) {
                     errorText.textContent = msg;
                     errorBox.classList.remove('hidden');
@@ -819,13 +1272,16 @@
             AppState.zonasRows = zonasRows;
             AppState.zonasTotalRow = zonasParsed.totalRow;
             AppState.tiendasRows = tiendasRows;
+            AppState.rbmRows = rbmRows;
+            AppState.campanasRows = campanasRows;
+            AppState.efectPagoBySucursal = efectPagoMap;
 
             activateDashboard(sourceLabel, isFromGoogleSheet);
             populateFilters();
             renderAll();
 
             if (!isFromGoogleSheet) {
-                notifyUser(`Archivo cargado: ${zonasRows.length} zonas y ${tiendasRows.length} sucursales.`, 'success');
+                notifyUser(`Archivo cargado: ${tiendasRows.length} sucursales CMI y ${rbmRows.length} en RBM.`, 'success');
             }
         }
 
@@ -843,22 +1299,52 @@
             }
 
             document.getElementById('file-info-text').innerHTML =
-                `Origen: <strong class="font-semibold text-slate-800 dark:text-slate-200">${sourceLabel}</strong> • Hojas: <strong class="font-semibold text-blue-700 dark:text-blue-400">CM Zonas, CM Tiendas</strong>`;
+                `Origen: <strong class="font-semibold text-slate-800 dark:text-slate-200">${sourceLabel}</strong> • Hojas: <strong class="font-semibold text-blue-700 dark:text-blue-400">CM Zonas, CM Tiendas, RBM Tiendas, Campañas, CM</strong>`;
             document.getElementById('btn-export-full-png').disabled = false;
             document.getElementById('footer-file-name').textContent = sourceLabel;
         }
 
         /* =========================================================================
-           FILTROS (ZONA, SUCURSAL, CLUSTERS)
+           PESTAÑAS
+           ========================================================================= */
+        function switchTab(tabName) {
+            AppState.activeTab = tabName;
+            const cmiPanel = document.getElementById('tab-panel-cmi');
+            const rbmPanel = document.getElementById('tab-panel-rbm');
+            const cmiBtn = document.getElementById('tab-btn-cmi');
+            const rbmBtn = document.getElementById('tab-btn-rbm');
+
+            const activeClasses = 'bg-[#0b2545] text-white shadow-sm';
+            const inactiveClasses = 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800';
+
+            if (tabName === 'rbm') {
+                cmiPanel.classList.add('hidden');
+                rbmPanel.classList.remove('hidden');
+                rbmBtn.className = `tab-btn inline-flex items-center gap-2 px-4 py-2.5 rounded-t-lg text-xs sm:text-sm font-bold transition ${activeClasses}`;
+                cmiBtn.className = `tab-btn inline-flex items-center gap-2 px-4 py-2.5 rounded-t-lg text-xs sm:text-sm font-bold transition ${inactiveClasses}`;
+                renderRBMTab();
+            } else {
+                rbmPanel.classList.add('hidden');
+                cmiPanel.classList.remove('hidden');
+                cmiBtn.className = `tab-btn inline-flex items-center gap-2 px-4 py-2.5 rounded-t-lg text-xs sm:text-sm font-bold transition ${activeClasses}`;
+                rbmBtn.className = `tab-btn inline-flex items-center gap-2 px-4 py-2.5 rounded-t-lg text-xs sm:text-sm font-bold transition ${inactiveClasses}`;
+            }
+        }
+
+        /* =========================================================================
+           FILTROS (CMI Y RBM)
            ========================================================================= */
         function populateFilters() {
             const zonaSel = document.getElementById('filter-zona');
             const sucSel = document.getElementById('filter-sucursal');
             const clusterSel = document.getElementById('filter-cluster');
+            const rbmZonaSel = document.getElementById('rbm-filter-zona');
+            const rbmTipoSel = document.getElementById('rbm-filter-tipo');
+            const rbmSucSel = document.getElementById('rbm-filter-sucursal');
 
-            const zonas = [...new Set(AppState.tiendasRows.map(r => r.zona).filter(Boolean))].sort((a, b) => a.localeCompare(b, 'es'));
-            zonaSel.innerHTML = '<option value="ALL">Todas las Zonas</option>' + zonas.map(z => `<option value="${z}">${z}</option>`).join('');
-            zonaSel.value = zonas.includes(AppState.filters.zona) ? AppState.filters.zona : 'ALL';
+            const zonasCMI = [...new Set(AppState.tiendasRows.map(r => r.zona).filter(Boolean))].sort((a, b) => a.localeCompare(b, 'es'));
+            zonaSel.innerHTML = '<option value="ALL">Todas las Zonas</option>' + zonasCMI.map(z => `<option value="${z}">${z}</option>`).join('');
+            zonaSel.value = zonasCMI.includes(AppState.filters.zona) ? AppState.filters.zona : 'ALL';
             AppState.filters.zona = zonaSel.value;
 
             const byZona = AppState.tiendasRows.filter(r => AppState.filters.zona === 'ALL' || r.zona === AppState.filters.zona);
@@ -871,6 +1357,25 @@
             clusterSel.innerHTML = '<option value="ALL">Todos los Clusters</option>' + clusters.map(c => `<option value="${c}">${c}</option>`).join('');
             clusterSel.value = clusters.includes(AppState.filters.cluster) ? AppState.filters.cluster : 'ALL';
             AppState.filters.cluster = clusterSel.value;
+
+            const zonasRBM = [...new Set(AppState.rbmRows.map(r => r.zona).filter(Boolean))].sort((a, b) => a.localeCompare(b, 'es'));
+            rbmZonaSel.innerHTML = '<option value="ALL">Todas las Zonas</option>' + zonasRBM.map(z => `<option value="${z}">${z}</option>`).join('');
+            rbmZonaSel.value = zonasRBM.includes(AppState.rbmFilters.zona) ? AppState.rbmFilters.zona : 'ALL';
+            AppState.rbmFilters.zona = rbmZonaSel.value;
+
+            const tiposRBM = [...new Set(AppState.rbmRows.map(r => r.tipoSuc).filter(Boolean))].sort((a, b) => a.localeCompare(b, 'es'));
+            const tipoOpts = ['ALL', ...tiposRBM];
+            rbmTipoSel.innerHTML = tipoOpts.map(t => `<option value="${t}">${t === 'ALL' ? 'Todos' : t}</option>`).join('');
+            rbmTipoSel.value = tipoOpts.includes(AppState.rbmFilters.tipoSuc) ? AppState.rbmFilters.tipoSuc : 'ALL';
+            AppState.rbmFilters.tipoSuc = rbmTipoSel.value;
+
+            const sucursalesRBM = [...new Set(AppState.rbmRows
+                .filter(r => (AppState.rbmFilters.zona === 'ALL' || r.zona === AppState.rbmFilters.zona) && (AppState.rbmFilters.tipoSuc === 'ALL' || r.tipoSuc === AppState.rbmFilters.tipoSuc))
+                .map(r => r.nombre).filter(Boolean))].sort((a, b) => a.localeCompare(b, 'es'));
+            rbmSucSel.innerHTML = '<option value="ALL">Todas las Sucursales</option>' + sucursalesRBM.map(s => `<option value="${s}">${s}</option>`).join('');
+            rbmSucSel.value = sucursalesRBM.includes(AppState.rbmFilters.sucursal) ? AppState.rbmFilters.sucursal : 'ALL';
+            AppState.rbmFilters.sucursal = rbmSucSel.value;
+            AppState.selectedRbmRow = AppState.rbmFilters.sucursal === 'ALL' ? null : AppState.rbmFilters.sucursal;
         }
 
         function resetAllFilters() {
@@ -883,15 +1388,16 @@
         }
 
         /* =========================================================================
-           RENDERIZADO DE ENCABEZADO Y TABLAS
+           RENDERIZADO CMI
            ========================================================================= */
         function renderAll() {
             renderExecutiveHeader();
             renderZonasTable();
             renderSucursalesTable();
+            renderTramosReferenceTables();
+            renderRBMTab();
         }
 
-        // ENCABEZADO EJECUTIVO: Afectado por Zona, Sucursal y Clusters
         function renderExecutiveHeader() {
             const { zona, sucursal, cluster } = AppState.filters;
             const pool = AppState.tiendasRows.filter(r =>
@@ -932,7 +1438,7 @@
         function sortRows(rows, sortState) {
             const { key, dir } = sortState;
             return [...rows].sort((a, b) => {
-                if (key === 'nombre' || key === 'zona' || key === 'cluster') {
+                if (['nombre', 'zona', 'cluster', 'tipoSuc'].includes(key)) {
                     return dir === 'asc'
                         ? String(a[key]).localeCompare(String(b[key]), 'es')
                         : String(b[key]).localeCompare(String(a[key]), 'es');
@@ -941,7 +1447,6 @@
             });
         }
 
-        // TABLA 1: CUADRO DE MANDO ZONAS (NO afectada por ningún filtro)
         function renderZonasTable() {
             const theadRow = document.getElementById('zonas-thead-row');
             const tbody = document.getElementById('zonas-tbody');
@@ -993,7 +1498,6 @@
             `;
         }
 
-        // TABLA 2: CUADRO DE MANDO SUCURSALES (Afectada por Zona y Clusters)
         function renderSucursalesTable() {
             const theadRow = document.getElementById('suc-thead-row');
             const tbody = document.getElementById('suc-tbody');
@@ -1034,6 +1538,193 @@
                     </tr>
                 `;
             }).join('');
+        }
+
+        /* =========================================================================
+           RENDERIZADO RBM POR SUCURSAL + LECTURA EJECUTIVA
+           ========================================================================= */
+        function renderRBMTab() {
+            const { zona, tipoSuc, sucursal, search, targetPct } = AppState.rbmFilters;
+            const searchNorm = normalizeText(search);
+
+            const filtered = AppState.rbmRows.filter(r =>
+                (zona === 'ALL' || r.zona === zona) &&
+                (tipoSuc === 'ALL' || r.tipoSuc === tipoSuc) &&
+                (!searchNorm || normalizeText(r.nombre).includes(searchNorm))
+            );
+
+            document.getElementById('rbm-header-filter-info').textContent =
+                `Zona: ${zona === 'ALL' ? 'TODAS' : zona} • Tipo Suc: ${tipoSuc === 'ALL' ? 'TODOS' : tipoSuc} • Hojas: RBM Tiendas y Campañas`;
+            document.getElementById('rbm-campaigns-badge').textContent =
+                `Campañas: ${AppState.campanasRows.length} registros`;
+            document.getElementById('rbm-rows-count').textContent = `${filtered.length} sucursales`;
+
+            const setBestRBM = (nameId, valId, key) => {
+                if (!filtered.length) {
+                    document.getElementById(nameId).textContent = '-';
+                    document.getElementById(valId).textContent = '0,00%';
+                    return;
+                }
+                const best = [...filtered].sort((a, b) => b[key] - a[key])[0];
+                document.getElementById(nameId).textContent = best.nombre;
+                document.getElementById(valId).textContent = formatPct2(best[key]);
+            };
+
+            setBestRBM('rbm-best-total-name', 'rbm-best-total-val', 'total');
+            setBestRBM('rbm-best-uso-name', 'rbm-best-uso-val', 'uso');
+            setBestRBM('rbm-best-adq-name', 'rbm-best-adq-val', 'adquisicion');
+            setBestRBM('rbm-best-col-name', 'rbm-best-col-val', 'colocaciones');
+            setBestRBM('rbm-best-cob-name', 'rbm-best-cob-val', 'cobranza');
+
+            const theadRow = document.getElementById('rbm-thead-row');
+            theadRow.innerHTML = `
+                <th data-rbm-sort="nombre" class="rbm-sortable text-center cursor-pointer hover:bg-[#133863]">
+                    Sucursal ${sortIndicatorHtml(AppState.rbmSort, 'nombre')}
+                </th>
+                ${RBM_COLUMNS.map(col => `
+                    <th data-rbm-sort="${col.key}" class="rbm-sortable text-center cursor-pointer hover:bg-[#133863] ${col.key === 'total' ? 'col-highlight-th' : ''}">
+                        ${col.label} ${sortIndicatorHtml(AppState.rbmSort, col.key)}
+                    </th>
+                `).join('')}
+            `;
+
+            const sorted = sortRows(filtered, AppState.rbmSort);
+            const tbody = document.getElementById('rbm-tbody');
+            if (!sorted.length) {
+                tbody.innerHTML = `<tr><td colspan="${RBM_COLUMNS.length + 1}" class="py-6 text-center text-slate-400">Sin datos en "RBM Tiendas" para el filtro seleccionado.</td></tr>`;
+            } else {
+                tbody.innerHTML = sorted.map(r => {
+                    const isSelected = AppState.selectedRbmRow === r.nombre || sucursal === r.nombre;
+                    const tipoBadgeClass = r.tipoSuc === 'INTEGRADA'
+                        ? 'bg-indigo-50 text-indigo-700 dark:bg-indigo-950/70 dark:text-indigo-300 border border-indigo-200 dark:border-indigo-800'
+                        : 'bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300 border border-slate-200 dark:border-slate-700';
+
+                    return `
+                        <tr data-rbm-name="${r.nombre.replace(/"/g, '&quot;')}" class="rbm-row selectable-row ${isSelected ? 'row-selected' : 'hover:bg-blue-50/40 dark:hover:bg-slate-800/70'}">
+                            <td class="text-center font-bold text-slate-900 dark:text-white">${r.nombre}</td>
+                            <td class="text-center">
+                                <span class="inline-flex items-center px-2 py-0.5 rounded text-[10px] font-bold ${tipoBadgeClass}">${r.tipoSuc}</span>
+                            </td>
+                            <td class="text-center tabular-nums ${pctColorClass(r.uso)}">${formatPct2(r.uso)}</td>
+                            <td class="text-center tabular-nums ${pctColorClass(r.adquisicion)}">${formatPct2(r.adquisicion)}</td>
+                            <td class="text-center tabular-nums ${pctColorClass(r.colocaciones)}">${formatPct2(r.colocaciones)}</td>
+                            <td class="text-center tabular-nums ${pctColorClass(r.cobranza)}">${formatPct2(r.cobranza)}</td>
+                            <td class="text-center tabular-nums col-highlight-td font-extrabold ${pctColorClass(r.total)}">${formatPct2(r.total)}</td>
+                        </tr>
+                    `;
+                }).join('');
+            }
+
+            const lecturaFiltered = sucursal === 'ALL'
+                ? filtered
+                : filtered.filter(r => r.nombre === sucursal);
+            renderLecturaEjecutiva(lecturaFiltered, Number(targetPct) || 100);
+        }
+
+        function formatGapList(pairs, targetPct) {
+            return pairs.map(([label, val]) => {
+                const gap = targetPct - Number(val || 0);
+                if (gap <= 0) {
+                    return `<span class="text-emerald-700 dark:text-emerald-400 font-semibold">${label} ya cumplió con la meta</span>`;
+                }
+                return `<strong>${formatPct2(gap)}</strong> en ${label}`;
+            }).join(' y ');
+        }
+
+        function renderLecturaEjecutiva(rbmFiltered, targetPct) {
+            const container = document.getElementById('lectura-ejecutiva-content');
+            document.getElementById('lectura-meta-badge').textContent = `Meta: ${formatPct2(targetPct)}`;
+
+            const cmiByName = {};
+            for (const t of AppState.tiendasRows) {
+                cmiByName[normalizeText(t.nombre)] = t;
+            }
+
+            const targets = rbmFiltered.length > 0 ? rbmFiltered : AppState.tiendasRows;
+            if (!targets.length) {
+                container.innerHTML = `<div class="col-span-full text-slate-400 py-3">Sin datos disponibles para generar la Lectura Ejecutiva.</div>`;
+                return;
+            }
+
+            const cards = targets.slice(0, 12).map(suc => {
+                const key = normalizeText(suc.nombre);
+                const tipoSucNorm = normalizeTipoSuc(suc.tipoSuc, suc.nombre);
+                const esNormal = isNormalBranch(tipoSucNorm, suc.nombre);
+
+                const cmi = cmiByName[key] || {
+                    uso: suc.uso,
+                    tr: suc.adquisicion,
+                    cc: suc.adquisicion,
+                    adquisicion: suc.adquisicion,
+                    sav: suc.colocaciones,
+                    av: suc.colocaciones,
+                    consumo: suc.colocaciones,
+                    colocaciones: suc.colocaciones,
+                    reneCar: suc.cobranza,
+                    reneBanco: suc.cobranza,
+                    cobranza: suc.cobranza
+                };
+                const efectPago = AppState.efectPagoBySucursal[key] ?? cmi.cobranza;
+
+                const adqPairs = [
+                    ['%TR', cmi.tr],
+                    ['%CC', cmi.cc]
+                ];
+
+                const colPairs = esNormal
+                    ? [['%AV', cmi.av], ['%SAV', cmi.sav]]
+                    : [['%AV', cmi.av], ['%SAV', cmi.sav], ['%Consumo', cmi.consumo]];
+
+                const cobPairs = esNormal
+                    ? [['Efect de Pago', efectPago], ['% RENE CAR', cmi.reneCar]]
+                    : [['Efect de Pago', efectPago], ['% RENE CAR', cmi.reneCar], ['% RENE Banco', cmi.reneBanco]];
+
+                const adqMsg = formatGapList(adqPairs, targetPct);
+                const colMsg = formatGapList(colPairs, targetPct);
+                const cobMsg = formatGapList(cobPairs, targetPct);
+
+                const reglaCol = suc.colocaciones >= 80 ? 'Colocaciones ≥ 80% OK' : 'Bloqueado: Colocaciones < 80%';
+                const vincValor = suc.captacion === null ? cmi.tr : suc.captacion;
+                const vincFuente = suc.captacion === null ? ' (según % TR)' : '';
+                const vincTxt = vincValor >= 90
+                    ? `Vinculación OK (≥90%${vincFuente})`
+                    : `Vinculación no paga (<90%${vincFuente})`;
+
+                return `
+                    <div class="w-full rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 p-3.5 space-y-1.5">
+                        <div class="flex items-center justify-between gap-2 flex-wrap">
+                            <span class="font-extrabold text-[#0b2545] dark:text-blue-300">${suc.nombre}:</span>
+                            <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-blue-100 text-[#0b2545] dark:bg-blue-950 dark:text-blue-200">${tipoSucNorm}</span>
+                        </div>
+                        <ul class="space-y-1 text-xs text-slate-700 dark:text-slate-200 list-disc pl-4">
+                            <li>Para mejorar en Adquisición, necesita subir ${adqMsg}</li>
+                            <li>Para mejorar en Colocaciones, necesita subir ${colMsg}</li>
+                            <li>Para mejorar en Cobranza, necesita subir ${cobMsg}</li>
+                        </ul>
+                        <div class="text-[11px] text-slate-500 dark:text-slate-400 pt-1 border-t border-slate-200/80 dark:border-slate-700/80">
+                            ${reglaCol} • ${vincTxt}
+                        </div>
+                    </div>
+                `;
+            });
+
+            container.innerHTML = cards.join('');
+        }
+
+        function renderTramosReferenceTables() {
+            const buildRows = (rows) => rows.map(r => `
+                <tr>
+                    <td class="font-semibold">${r.label}</td>
+                    <td>${r.vals[0]}</td>
+                    <td>${r.vals[1]}</td>
+                    <td>${r.vals[2]}</td>
+                    <td>${r.vals[3]}</td>
+                    <td class="font-bold">${r.vals[4]}</td>
+                </tr>
+            `).join('');
+
+            document.getElementById('tramos-integrada-tbody').innerHTML = buildRows(TRAMOS_INTEGRADA);
+            document.getElementById('tramos-normal-tbody').innerHTML = buildRows(TRAMOS_NORMAL);
         }
 
         /* =========================================================================
@@ -1173,6 +1864,9 @@
                 document.documentElement.classList.toggle('dark');
             });
 
+            document.getElementById('tab-btn-cmi').addEventListener('click', () => switchTab('cmi'));
+            document.getElementById('tab-btn-rbm').addEventListener('click', () => switchTab('rbm'));
+
             document.getElementById('btn-sync-gsheet').addEventListener('click', () => syncFromGoogleSheet({ silentToast: false }));
             document.getElementById('btn-hero-connect-gs').addEventListener('click', () => syncFromGoogleSheet({ silentToast: false }));
             document.getElementById('btn-refresh-report').addEventListener('click', async () => {
@@ -1197,7 +1891,7 @@
                 }
             });
 
-            // Filtros
+            // Filtros CMI
             document.getElementById('filter-zona').addEventListener('change', (e) => {
                 AppState.filters.zona = e.target.value;
                 populateFilters();
@@ -1217,6 +1911,42 @@
             document.getElementById('suc-search-input').addEventListener('input', (e) => {
                 AppState.filters.sucSearch = e.target.value;
                 renderSucursalesTable();
+            });
+
+            // Filtros RBM
+            document.getElementById('rbm-filter-zona').addEventListener('change', (e) => {
+                AppState.rbmFilters.zona = e.target.value;
+                populateFilters();
+                renderRBMTab();
+            });
+            document.getElementById('rbm-filter-tipo').addEventListener('change', (e) => {
+                AppState.rbmFilters.tipoSuc = e.target.value;
+                populateFilters();
+                renderRBMTab();
+            });
+            document.getElementById('rbm-filter-sucursal').addEventListener('change', (e) => {
+                AppState.rbmFilters.sucursal = e.target.value;
+                AppState.selectedRbmRow = e.target.value === 'ALL' ? null : e.target.value;
+                renderRBMTab();
+            });
+            document.getElementById('rbm-search-input').addEventListener('input', (e) => {
+                AppState.rbmFilters.search = e.target.value;
+                renderRBMTab();
+            });
+            document.getElementById('rbm-target-select').addEventListener('change', (e) => {
+                AppState.rbmFilters.targetPct = Number(e.target.value) || 100;
+                renderRBMTab();
+            });
+            document.getElementById('btn-rbm-reset').addEventListener('click', () => {
+                AppState.rbmFilters = { zona: 'ALL', tipoSuc: 'ALL', sucursal: 'ALL', search: '', targetPct: 100 };
+                AppState.selectedRbmRow = null;
+                document.getElementById('rbm-filter-zona').value = 'ALL';
+                document.getElementById('rbm-filter-tipo').value = 'ALL';
+                document.getElementById('rbm-filter-sucursal').value = 'ALL';
+                document.getElementById('rbm-search-input').value = '';
+                document.getElementById('rbm-target-select').value = '100';
+                populateFilters();
+                renderRBMTab();
             });
 
             // Ordenamiento Tabla Zonas
@@ -1247,6 +1977,20 @@
                 renderSucursalesTable();
             });
 
+            // Ordenamiento Tabla RBM Sucursales
+            document.getElementById('rbm-thead-row').addEventListener('click', (e) => {
+                const th = e.target.closest('.rbm-sortable');
+                if (!th) return;
+                const key = th.getAttribute('data-rbm-sort');
+                if (AppState.rbmSort.key === key) {
+                    AppState.rbmSort.dir = AppState.rbmSort.dir === 'desc' ? 'asc' : 'desc';
+                } else {
+                    AppState.rbmSort.key = key;
+                    AppState.rbmSort.dir = ['nombre', 'tipoSuc'].includes(key) ? 'asc' : 'desc';
+                }
+                renderRBMTab();
+            });
+
             // Selección visual de filas
             document.getElementById('zonas-tbody').addEventListener('click', (e) => {
                 const row = e.target.closest('.zona-row');
@@ -1262,12 +2006,35 @@
                 AppState.selectedSucRow = AppState.selectedSucRow === name ? null : name;
                 renderSucursalesTable();
             });
+            document.getElementById('rbm-tbody').addEventListener('click', (e) => {
+                const row = e.target.closest('.rbm-row');
+                if (!row) return;
+                const name = row.getAttribute('data-rbm-name');
+                if (AppState.selectedRbmRow === name || AppState.rbmFilters.sucursal === name) {
+                    AppState.selectedRbmRow = null;
+                    AppState.rbmFilters.sucursal = 'ALL';
+                } else {
+                    AppState.selectedRbmRow = name;
+                    AppState.rbmFilters.sucursal = name;
+                }
+                const sucSel = document.getElementById('rbm-filter-sucursal');
+                if (sucSel && [...sucSel.options].some(o => o.value === AppState.rbmFilters.sucursal)) {
+                    sucSel.value = AppState.rbmFilters.sucursal;
+                }
+                renderRBMTab();
+            });
 
             // Exportar PNG
-            document.getElementById('btn-export-full-png').addEventListener('click', () => exportSectionAsPNG('tab-panel-cmi', 'Cuadro_de_Mando_Integral'));
+            document.getElementById('btn-export-full-png').addEventListener('click', () => {
+                const targetId = AppState.activeTab === 'rbm' ? 'tab-panel-rbm' : 'tab-panel-cmi';
+                const prefix = AppState.activeTab === 'rbm' ? 'RBM_por_Sucursal' : 'Cuadro_de_Mando_Integral';
+                exportSectionAsPNG(targetId, prefix);
+            });
             document.getElementById('btn-export-zonas-png').addEventListener('click', () => exportSectionAsPNG('section-cm-zonas', 'Cuadro_Mando_Zonas'));
             document.getElementById('btn-export-suc-png').addEventListener('click', () => exportSectionAsPNG('section-cm-sucursales', 'Cuadro_Mando_Sucursales'));
+            document.getElementById('btn-export-rbm-png').addEventListener('click', () => exportSectionAsPNG('section-rbm-sucursales', 'RBM_Sucursales'));
 
+            renderTramosReferenceTables();
             startAutoRefreshTimer();
             await syncFromGoogleSheet({ silentToast: true });
         });
